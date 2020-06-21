@@ -1,2 +1,0 @@
-Die Gesichtserkennung erkennt ob sich eine Person vor dem Spiegel befindet oder nicht.
-Wenn sich vor dem Spiegel eine Person befindet, wird der Benutzer begrüßt undn alle Widgets, die bei dieser Person hinterlegt sind werden aufgerufen und angezeigt.
