@@ -1,1 +1,1 @@
- This a university project for the course **367.064	Multimediasysteme**
+ This a university project for the course **367.064	Multimediasysteme**. Summer semester 2020
