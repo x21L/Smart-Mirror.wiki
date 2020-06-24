@@ -16,7 +16,7 @@ Since you are browsing Github and have found our project you must be at least a 
 
 ![Languages](https://github.com/x21L/Smart-Mirror/blob/master/documentation/images/lang.png)
 
-* **Java** Nearlly everything is written in pure Java.
+* **Java 14** Nearlly everything is written in pure Java.
 * **HTML** This part does come from some widgets. Those are basically small websites, since they can easily get updated and look very well.
 * **CSS** Those very small part does come from JavaFX. We did some minor adjustments for user errors at the input.
 
@@ -43,7 +43,7 @@ Since we do not have any clients paying or setting up very special requirements 
 
 We did not forget about the architecture of our project. We have opted on the [Model-view-controller MVC](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) pattern. Just take a look at our project structure:
 
-[Workspace](https://github.com/x21L/Smart-Mirror/blob/master/documentation/images/workspace.png)
+![Workspace](https://github.com/x21L/Smart-Mirror/blob/master/documentation/images/workspace.png)
 
 #### TL;DR
 * [Github](https://github.com/)
@@ -54,3 +54,26 @@ We did not forget about the architecture of our project. We have opted on the [M
 
 ## How we made it
 This part will be split up like our branches :wink:
+### GUI
+We are going to start with the user interface. As already mentioned we used openJavaFX 14 to have a good looking GUI. Since we have also used the Scene Builder we are working with fxml files. Which defines our view components, like buttons, and so on. For every fxml file, we have our own conrtoller. The controller takes care of the changes and also initialises the different components. 
+
+---
+**NOTE:** The fxml files are stored in the resources directory. In case you have wondered earlier that we do not have a view package since we said we were using MVC. The view directory is in the resources directory, since they are not Java files and Maven looks for them in this directory. 
+
+---
+We have two different views and therefore two controllers and two fxml files.
+
+1. `MainUI.fxml` and `MainController.java`
+2. `CreateUserUI.fxml` and `SettingsUI.java`
+
+We defined everything possible in pure fxml. For example the `onAction` of the buttons. So you just have simple methods in your class like this one: 
+```java
+@FXML
+void cancel() {
+	Stage stage = (Stage) pane.getScene().getWindow();
+	stage.close();
+	openMain();
+}
+```
+
+The @FXML annotation is very important, it basically enables the "function" of the method.
