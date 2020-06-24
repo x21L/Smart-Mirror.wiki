@@ -7,7 +7,7 @@ How we came from this
 
 to this:
 
-![Home](https://github.com/x21L/Smart-Mirror/blob/master/documentation/images/home.png)
+![Home](https://github.com/x21L/Smart-Mirror/blob/master/documentation/images/mainui.png)
 
 ## Technology Stack
 Since you are browsing Github and have found our project you must be at least a little bit nerdy. We want to get off with the most interesting first: Which technologies did we use to develop this application? 
