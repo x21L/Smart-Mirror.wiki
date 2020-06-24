@@ -17,10 +17,10 @@ Since you are browsing Github and have found our project you must be at least a 
 ![Languages](https://github.com/x21L/Smart-Mirror/blob/master/documentation/images/lang.png)
 
 * **Java** Nearlly everything is written in pure Java.
-* **HTML** This part does come from some widgets. Those are basically small websites since they can easily get updated and look very well.
+* **HTML** This part does come from some widgets. Those are basically small websites, since they can easily get updated and look very well.
 * **CSS** Those very small part does come from JavaFX. We did some minor adjustments for user errors at the input.
 
-We have two different kinds of technologies. On one hand, we have software systems, those are actual libraries we have used for this project. On the other hand, we have a way of working. Sounds fancy right? But what does this actually mean? Those tools and technologies made our development pipeline easier and more comfortable.
+We have two different kinds of technologies. On one hand we have software systems, those are actual libraries we have used for this project. On the other hand we have the way of working. Sounds fancy right? But what does this actually mean? Those tools and technologies made our development pipeline easier and more comfortable.
 
 
 ### Software Systems
@@ -33,3 +33,24 @@ The is to just take a look at out our Maven dependencies. The in my opinion cool
 * [Amazon Polly](https://aws.amazon.com/polly/)
 
 ### Way of working
+To support our development we have to use some professional tools. As you might have guessed we are using Git and Github as a version controls system. It did cost us a lot of nerves at the beginning but in the end, the struggles were worthwhile. We used three branches, one for the GUI, one was the database, and of course one master.
+
+As our integrated development environment, we have used Eclipse. As a build system and for dependency management we went with Apache Maven.
+
+Last but not least some project management. It is a must for bigger projects with multiple people. We made a [Kanban board](https://en.wikipedia.org/wiki/Kanban_board) on Github to keep track of the current tasks and errors.
+
+Since we do not have any clients paying or setting up very special requirements which need a lot of planning we used [Extreme Programming](https://en.wikipedia.org/wiki/Extreme_programming) as software methodology.
+
+We did not forget about the architecture of our project. We have opted on the [Model-view-controller MVC](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) pattern. Just take a look at our project structure:
+
+[Workspace](https://github.com/x21L/Smart-Mirror/blob/master/documentation/images/workspace.png)
+
+#### TL;DR
+* [Github](https://github.com/)
+* [Eclipse](https://www.eclipse.org/)
+* [Kanban](https://en.wikipedia.org/wiki/Kanban_board)
+* [Extreme Programming](https://en.wikipedia.org/wiki/Extreme_programming)
+* [MVC](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller)
+
+## How we made it
+This part will be split up like our branches :wink:
