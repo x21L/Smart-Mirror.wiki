@@ -67,14 +67,15 @@ We have two different views and therefore two controllers and two fxml files.
 2. `CreateUserUI.fxml` and `SettingsUI.java`
 
 We defined everything possible in pure fxml. For example the `onAction` of the buttons. So you just have simple methods in your class like this one: 
-```java
+
+~~~java
 @FXML
 void cancel() {
 	Stage stage = (Stage) pane.getScene().getWindow();
 	stage.close();
 	openMain();
 }
-```
+~~~
 
 The @FXML annotation is very important, it basically enables the "function" of the method.
 
