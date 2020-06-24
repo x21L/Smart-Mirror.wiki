@@ -16,7 +16,7 @@ Since you are browsing Github and have found our project you must be at least a 
 
 ![Languages](https://github.com/x21L/Smart-Mirror/blob/master/documentation/images/lang.png)
 
-* **Java 14** Nearly everything is written in pure Java.
+* **Java 14** Nearlly everything is written in pure Java.
 * **HTML** This part does come from some widgets. Those are basically small websites since they can easily get updated and look very well.
 * **CSS** Those very small part does come from JavaFX. We did some minor adjustments for user errors at the input.
 
@@ -33,7 +33,11 @@ The is to just take a look at out our Maven dependencies. The in my opinion cool
 * [Amazon Polly](https://aws.amazon.com/polly/)
 
 ### Way of working
-To support our development we have to use some professional tools. As you might have guessed we are using Git and Github as a version controls system. It did cost us a lot of nerves at the beginning but in the end, the struggles were worthwhile. We used three branches, one for the GUI, one was the database, and of course one master.
+To support our development we have to use some professional tools. As you might have guessed we are using Git and Github as a version controls system. It did cost us a lot of nerves at the beginning but in the end, the struggles were worthwhile. We used four branches, one for the GUI, one was the database, one the face recognition, and of course one master.
+
+Here is an excerpt of our network of branches.
+
+![network](https://github.com/x21L/Smart-Mirror/blob/master/documentation/images/branches.png)
 
 As our integrated development environment, we have used Eclipse. As a build system and for dependency management we went with Apache Maven.
 
@@ -82,7 +86,7 @@ The @FXML annotation is very important, it basically toggles the JavaFX function
 The widgets are represented in tile panes, they adjust dynamically with a fixed `width = 340` and `height = 340`. We have an own widget factory class which is generating the nodes for the tile pane. 
 > You add nodes to the tilePane. This works as easy as this: `tilePane.getChildren().add(node);`
 
-As mentioned earlier we have two different kinds of widgets HTML and tilesFX. Two examples of both kinds are the following.
+As mentioned earlier we have two different kinds of widgets HTML and tilesFX. Two examples of both kinds are following.
 
 ~~~java
 public Node getCalendar() {
@@ -111,7 +115,7 @@ private Node htmlToNode(String path, double width, double height) {
 ~~~
 
 ### Polly
-As you may have recognized since you have already read the manual :wink:, the mirror tells you only the best jokes and tongue twisters. We implemented an AI called Polly to speak with us. Unfortunately, we do not have enough time to develop and train our own AI we took an existing one. Polly is made Amazon. You can check it out [here](https://aws.amazon.com/polly/).
+As you may have recognized since you have already read the manual :wink:, the mirror tells you only the best jokes and tongue twisters. We implemented an AI called Polly to speak with us. Unfortunately we do not had enough time to develop and train our own AI we took an existing one. Polly is made Amazon. You can check it out [here](https://aws.amazon.com/polly/).
 
 You may be asking how does this work? Inside our program, we just call the `static` method `speak` from the self-implemented Polly class. 
 
@@ -133,9 +137,9 @@ public Polly(Region region) {
 }
 ~~~
 
-Polly is implemented as [Singleton](https://en.wikipedia.org/wiki/Singleton_pattern) to ensure that only one instance is active. This is used for multithreading. Imagine you press the button twice or the MainUI is running with the video. If you press the button twice Polly will tell you a random joke or tongue twister. If Polly greets you the background video is still running. 
+Polly is implemented as [Singleton](https://en.wikipedia.org/wiki/Singleton_pattern) to ensure that only one instance is active. This is used for multithreading. Image you press the button twice or the MainUI is running with the video. If you press the button twice Polly will tell you a random joke or tongue twister. If Polly greets you the background video is still running. 
 
-To ensure Polly only tells one Joke at the time we used a `ThreadPoolExecutor`, take a look: <br> It is `SingleThreadExecutor`, since we said only one Joke at a time.
+To ensure Polly only tells one Joke at the time we used an `ThreadPoolExecutor`, take a look: <br> It is `SingleThreadExecutor` since we said only one Joke at a time.
 
 ~~~java
 public static void speak(String text) {
@@ -183,6 +187,10 @@ public static CurrentUser getInstance() {
 ~~~
 
 It ensures that there is only one instance of an object.
+
+> **NOTE**: Everything in the GUI is as abstract designed and implemented as possible, to be more flexible and scalable. It is a breeze to add new widgets to the factory for example.
+
+
 
 ### Database
 
