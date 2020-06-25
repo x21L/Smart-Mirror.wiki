@@ -255,3 +255,13 @@ private static final String DELETEPROFILE = "DELETE FROM SM_PROFILE WHERE PRFUSR
 When a user wants to make some changes for his profile, the existing profile has to be deleted first due to the given table structure. 
 
 ### Face Recognition
+
+The face recognition is used to see, if a user is currently standing in front of the mirror. The primary camera of the computer is used, to get an image every 250 milliseconds. Then faces are detected in the current image and surrounded with a rectangle. This image is displayed in an `ImageView` on the smart mirror:
+~~~java
+if(now-lastUpdate>250) {
+	lastUpdate = now;
+	view.setImage(ImageDetection.getCaptureWithFaceDetection());
+~~~
+![image with rectangle](https://github.com/x21L/Smart-Mirror/blob/master/documentation/images/obamaFramed.JPG)
+For the detection the `opencv` framework is used. The detection is done in the class `ImageDetection`. The class is initialized with a `CascadeClassifier`, that is loaded from an XML-file that is stored as a resource. The file is a pretrained model that can be downloaded from [the opencv Github repository](https://github.com/opencv/opencv/tree/master/data/haarcascades). 
+
