@@ -1,7 +1,7 @@
-# Willkommen zum Smart-Mirror wiki!
+# Welcome to the Smart Mirror wiki!
 
-Wenn die Gesichtserkennung eine Person vor dem Spiegel erkennt, wird dieser aktiviert und wenn der Benutzer bereits angelegt ist und der Spiegel individuell konfiguriert wurde, wird der Benutzer durch Polly von Amazon mit seinem Namen begrüßt und alle eingestellten Features und der Hintergrund erscheinen. Der Hintergrund ist animiert und läuft in Endlosschleife.
+If the face recognition recognizes a person in front of the mirror, this is activated and if the user has already been created and the mirror has been individually configured, the user is greeted by Polly from Amazon with his name and all set features and the background appear. The background is animated and runs in an endless loop.
 
-Der Spiegel kann die Begrüßung (Name inkl. ‚Guten Morgen‘, ‚Guten Tag‘, ‚Guten Nachmittag‘, ‚Guten Abend‘ und ‚Gute Nacht‘ je nach Tageszeit), die Uhrzeit inkl. Datum, Witze und Zungenbrecher, den Kalender, die Aktien und die Fahrplanauskunft anzeigen.
+The mirror can be the greeting (name including 'Good morning', 'Good day', 'Good afternoon', 'Good evening' and 'Good night' depending on the time of day), the time including date, jokes and tongue twisters, the calendar , the shares and the timetable information.
 
-Rechts oben in den ‚Settings‘ kann man einen neuen Benutzer anlegen und festlegen welche Features angezeigt werden sollen, man kann einen vorhandenen Benutzer bearbeiten oder zwischen bereits angelegten Benutzern wechseln.
+At the top right in the 'Settings' you can create a new user and define which features should be displayed, you can edit an existing user or switch between users who have already been created.
