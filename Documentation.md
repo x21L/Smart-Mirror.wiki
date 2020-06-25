@@ -195,6 +195,9 @@ It ensures that there is only one instance of an object.
 ### Database
 
 #### Table Structure
+
+![tableStr](https://github.com/x21L/Smart-Mirror/blob/master/documentation/images/tableStructure.png)
+
 The idea with the table structure was to keep it as simple as possible, as dynamic as well. Therefore are the three tables implemented a must. The structure provides big flexibility for the programming part in java as well as for the SQL part managing the database data. Let’s do a quick introduction to each table:
 TABLE SM_USERS (
     USRID VARCHAR(255) NOT NULL,
