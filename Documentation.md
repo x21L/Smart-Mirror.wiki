@@ -283,6 +283,7 @@ else if (!ImageDetection.detected && mirrorActive) {
 		mirrorActive = false;
 	}
 ~~~
+https://github.com/x21L/Smart-Mirror/blob/master/documentation/images/noFaceDetected.JPG
 When there is a person detected after the mirror was inactive, the widges are added again:
 ~~~java
 else if (!ImageDetection.detected && mirrorActive) {
