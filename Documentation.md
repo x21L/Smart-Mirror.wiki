@@ -20,7 +20,7 @@ Since you are browsing Github and have found our project you must be at least a 
 * **HTML** This part does come from some widgets. Those are basically small websites since they can easily get updated and look very well.
 * **CSS** Those very small part does come from JavaFX. We did some minor adjustments for user errors at the input.
 
-We have two different kinds of technologies. On one hand, we have software systems, those are actual libraries we have used for this project. On the other hand, we have the way of working. Sounds fancy right? But what does this actually mean? Those tools and technologies made our development pipeline easier and more comfortable.
+We have two different kinds of technologies. On one hand, we have software systems, those are actual libraries we have used for this project. On the other hand, we have the way of working. Sounds fancy right? But what does this mean? Those tools and technologies made our development pipeline easier and more comfortable.
 
 
 ### Software Systems
@@ -35,7 +35,7 @@ The is to just take a look at out our Maven dependencies. The in my opinion cool
 ### Way of working
 To support our development we have to use some professional tools. As you might have guessed we are using Git and Github as a version controls system. It did cost us a lot of nerves at the beginning but in the end, the struggles were worthwhile. We used four branches, one for the GUI, one was the database, one the face recognition, and of course one master.
 
-Here is an excerpt of our network of branches.
+Here is an excerpt from our network of branches.
 
 ![network](https://github.com/x21L/Smart-Mirror/blob/master/documentation/images/branches.png)
 
@@ -263,7 +263,7 @@ if(now-lastUpdate>250) {
 	view.setImage(ImageDetection.getCaptureWithFaceDetection());
 ~~~
 ![image with rectangle](https://github.com/x21L/Smart-Mirror/blob/master/documentation/images/obamaFramed.JPG)
-For the detection the `opencv` framework is used. The detection is done in the class `ImageDetection`. The class is initialized with a `CascadeClassifier`, that is loaded from an XML-file that is stored as a resource. The file is a pretrained model that can be downloaded from [the opencv Github repository](https://github.com/opencv/opencv/tree/master/data/haarcascades). 
+For the detection, the `OpenCV` framework is used. The detection is done in the class `ImageDetection`. The class is initialized with a `CascadeClassifier`, that is loaded from an XML-file that is stored as a resource. The file is a pre-trained model that can be downloaded from [the OpenCV Github repository](https://github.com/opencv/opencv/tree/master/data/haarcascades). 
 
 The method `getCaptureWithFaceDetection()` captures an image from the camera and stores it in a matrix. This matrix is passed to the method `detectFace(Mat inputImage)`, that uses the classifier and gets an array of rectangles, that contain the detected faces. If the array lenght is at least one, this means that a face has been detected and the corresponding variables are updated:
 ~~~java
