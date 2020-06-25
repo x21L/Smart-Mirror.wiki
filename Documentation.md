@@ -258,7 +258,7 @@ When a user wants to make some changes for his profile, the existing profile has
 
 The face recognition is used to see, if a user is currently standing in front of the mirror. The primary camera of the computer is used, to get an image every 250 milliseconds. Then faces are detected in the current image and surrounded with a rectangle. This image is displayed in an `ImageView` on the smart mirror:
 ~~~java
-if(now-lastUpdate>250) {
+if(now-lastUpdate>250000000) {
 	lastUpdate = now;
 	view.setImage(ImageDetection.getCaptureWithFaceDetection());
 ~~~
