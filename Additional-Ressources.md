@@ -1,4 +1,3 @@
-## Additional Reading
 * [TilesFX](https://github.com/HanSolo/tilesfx)
 * [H2 Databse](https://www.h2database.com/html/main.html)
 * [Amazon Polly](https://aws.amazon.com/polly/)
