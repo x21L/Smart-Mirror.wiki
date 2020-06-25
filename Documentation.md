@@ -223,11 +223,11 @@ TABLE SM_PROFILE (
 ~~~
 The link table in our structure is the profile table. With this table, we are able to link the table SM_USERS and SM_WIDGET. There is a 1…n relation between users and widgets, which means that a user could have multiple widgets. For these propose the table profile has been implemented. Here we stored which users contain which widgets. Moreover, there is the possibility to change every profile in the GUI, so a user is able to choose at any time, which widgets should be visible for him. 
 
-###Relation Model-Controller
+####Relation Model-Controller
 For our project, we decided to implement the MVC concept, in order to be able to separate the part of the mirror efficiently. The concept makes it easier, that multiple persons work on the same project, even the same function, but on a different level. 
 On the model side, the connection to the database is established. On the controller side, we use the connection to execute certain statements.  For each query, which should be executed in the database, there will be a statement on the controller side. In the controller classes, the statements are stored in constant variables and as prepared statements executed in order to prevent SQL injection.  
 
-###Database Connection
+####Database Connection
 As mentioned bevor, for this project the H2 emended database is being used. The database connection is implemented as a Singleton pattern. So we make sure that there is no possibility to start a second/parallel connection.
 For the database connection are the URL, user, and password required. This data is hardcoded in the Model class DBConnection. 
 
