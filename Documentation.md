@@ -265,3 +265,29 @@ if(now-lastUpdate>250) {
 ![image with rectangle](https://github.com/x21L/Smart-Mirror/blob/master/documentation/images/obamaFramed.JPG)
 For the detection the `opencv` framework is used. The detection is done in the class `ImageDetection`. The class is initialized with a `CascadeClassifier`, that is loaded from an XML-file that is stored as a resource. The file is a pretrained model that can be downloaded from [the opencv Github repository](https://github.com/opencv/opencv/tree/master/data/haarcascades). 
 
+The method `getCaptureWithFaceDetection()` captures an image from the camera and stores it in a matrix. This matrix is passed to the method `detectFace(Mat inputImage)`, that uses the classifier and gets an array of rectangles, that contain the detected faces. If the array lenght is at least one, this means that a face has been detected and the corresponding variables are updated:
+~~~java
+        if(facesArray.length>0){
+            detected = true;
+            lastDetected = DateTime.now();
+        }
+~~~
+The rectangles are inserted into the image matrix and the matrix is converted into an `Image` that can be displayed by the `ImageView`. 
+
+In the `MainController` an `AnimationTimer` handles the updates of the `ImageView`.
+When the mirror was active (person was detected before) and now there hasn't been a person detected in the last five seconds, all widgets are removed and only the camera image is shown:
+~~~java
+else if (!ImageDetection.detected && mirrorActive) {
+		tilePane.getChildren().clear();
+		tilePane.getChildren().add(view);
+		mirrorActive = false;
+	}
+~~~
+When there is a person detected after the mirror was inactive, the widges are added again:
+~~~java
+else if (!ImageDetection.detected && mirrorActive) {
+		tilePane.getChildren().clear();
+		tilePane.getChildren().add(view);
+		mirrorActive = false;
+	}
+~~~
