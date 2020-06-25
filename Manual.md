@@ -1,5 +1,6 @@
 ### User interface
 The user interface consists of a greeting, facial recognition and the various features.
+![User Interface](https://github.com/x21L/Smart-Mirror/blob/master/documentation/images/unknown2.png)
 
 ### Greeting
 The greeting consists of the user's name and, depending on the time of day, 'Good morning', 'Good day', 'Good afternoon', 'Good evening' and 'Good night'. The user is greeted by the voice of Amazon Polly.
