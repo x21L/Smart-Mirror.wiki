@@ -192,9 +192,9 @@ It ensures that there is only one instance of an object.
 
 
 
-## Database
+### Database
 
-### Table Structure
+#### Table Structure
 The idea with the table structure was to keep it as simple as possible, as dynamic as well. Therefore are the three tables implemented a must. The structure provides big flexibility for the programming part in java as well as for the SQL part managing the database data. Let’s do a quick introduction to each table:
 TABLE SM_USERS (
     USRID VARCHAR(255) NOT NULL,
@@ -231,13 +231,13 @@ On the model side, the connection to the database is established. On the control
 As mentioned bevor, for this project the H2 emended database is being used. The database connection is implemented as a Singleton pattern. So we make sure that there is no possibility to start a second/parallel connection.
 For the database connection are the URL, user, and password required. This data is hardcoded in the Model class DBConnection. 
 
-### SQL queries example
+#### SQL queries example
 The queries are implemented as constant in java in order to prevent SQL injection.
 The ? are the place holders for the input parameters.
 ~~~java
 private static final String INSERTPROFILE = "INSERT INTO SM_PROFILE (PRFUSRID, PRFWIDID) SELECT (SELECT USRID FROM SM_USERS WHERE  USRID = ?) as PRFUSRID, (SELECT WIDID FROM SM_WIDGET WHERE WIDNAME  =?) as PRFWIDID”;
 ~~~
-With this query a new profile can be inserted. The place holders are in this case the user ID, which describe the specific user, and the widget name to be assigned. 
+With this query, a new profile can be inserted. The place holders are in this case the user ID, which describes the specific user, and the widget name to be assigned. 
 ~~~java
 private static final String SELECTALL = "SELECT WIDNAME FROM SM_WIDGET WHERE WIDID IN ( SELECT PRFWIDID   FROM SM_PROFILE   WHERE  PRFUSRID =?)”;
 ~~~
