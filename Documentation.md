@@ -16,7 +16,7 @@ Since you are browsing Github and have found our project you must be at least a 
 
 ![Languages](https://github.com/x21L/Smart-Mirror/blob/master/documentation/images/lang.png)
 
-* **Java 14** Nearlly everything is written in pure Java.
+* **Java 14** Nearly everything is written in pure Java.
 * **HTML** This part does come from some widgets. Those are basically small websites since they can easily get updated and look very well.
 * **CSS** Those very small part does come from JavaFX. We did some minor adjustments for user errors at the input.
 
@@ -60,11 +60,11 @@ We did not forget about the architecture of our project. We have opted on the [M
 This part will be split up like our branches :wink:
 ### GUI
 ### JavaFX
-We are going to start with the user interface. As already mentioned we used openJavaFX 14 to have a good looking GUI. Since we have also used the Scene Builder we are working with fxml files. Which defines our view components, like buttons, and so on. For every fxml file, we have our own controller. The controller takes care of the changes and also initializes the different components. 
+We are going to start with the user interface. As already mentioned we used openJavaFX 14 to have a good looking GUI. Since we have also used the Scene Builder we are working with FXML files. Which defines our view components, like buttons, and so on. For every FXML file, we have our own controller. The controller takes care of the changes and also initializes the different components. 
 
-> **NOTE:** The fxml files are stored in the resources directory. In case you have wondered earlier that we do not have a view package since we said we were using MVC. The view directory is in the resources directory since they are not Java files and Maven looks for them in this directory. 
+> **NOTE:** The FXML files are stored in the resources directory. In case you have wondered earlier that we do not have a view package since we said we were using MVC. The view directory is in the resources directory since they are not Java files and Maven looks for them in this directory. 
 
-We have two different views and therefore two controllers and two fxml files.
+We have two different views and therefore two controllers and two FXML files.
 
 1. `MainUI.fxml` and `MainController.java`
 2. `CreateUserUI.fxml` and `SettingsUI.java`
@@ -86,7 +86,7 @@ The @FXML annotation is very important, it basically toggles the JavaFX function
 The widgets are represented in tile panes, they adjust dynamically with a fixed `width = 340` and `height = 340`. We have an own widget factory class which is generating the nodes for the tile pane. 
 > You add nodes to the tilePane. This works as easy as this: `tilePane.getChildren().add(node);`
 
-As mentioned earlier we have two different kinds of widgets HTML and tilesFX. Two examples of both kinds are following.
+As mentioned earlier we have two different kinds of widgets HTML and tilesFX. Two examples of both kinds are the following.
 
 ~~~java
 public Node getCalendar() {
@@ -115,7 +115,7 @@ private Node htmlToNode(String path, double width, double height) {
 ~~~
 
 ### Polly
-As you may have recognized since you have already read the manual :wink:, the mirror tells you only the best jokes and tongue twisters. We implemented an AI called Polly to speak with us. Unfortunately we do not had enough time to develop and train our own AI we took an existing one. Polly is made Amazon. You can check it out [here](https://aws.amazon.com/polly/).
+As you may have recognized since you have already read the manual :wink:, the mirror tells you only the best jokes and tongue twisters. We implemented an AI called Polly to speak with us. Unfortunately, we did not have enough time to develop and train our own AI we took an existing one. Polly is made Amazon. You can check it out [here](https://aws.amazon.com/polly/).
 
 You may be asking how does this work? Inside our program, we just call the `static` method `speak` from the self-implemented Polly class. 
 
@@ -137,9 +137,9 @@ public Polly(Region region) {
 }
 ~~~
 
-Polly is implemented as [Singleton](https://en.wikipedia.org/wiki/Singleton_pattern) to ensure that only one instance is active. This is used for multithreading. Image you press the button twice or the MainUI is running with the video. If you press the button twice Polly will tell you a random joke or tongue twister. If Polly greets you the background video is still running. 
+Polly is implemented as [Singleton](https://en.wikipedia.org/wiki/Singleton_pattern) to ensure that only one instance is active. This is used for multithreading. The image you press the button twice or the MainUI is running with the video. If you press the button twice Polly will tell you a random joke or tongue twister. If Polly greets you the background video is still running. 
 
-To ensure Polly only tells one Joke at the time we used an `ThreadPoolExecutor`, take a look: <br> It is `SingleThreadExecutor` since we said only one Joke at a time.
+To ensure Polly only tells one Joke at the time we used a `ThreadPoolExecutor`, take a look: <br> It is `SingleThreadExecutor` since we said only one Joke at a time.
 
 ~~~java
 public static void speak(String text) {
@@ -192,6 +192,59 @@ It ensures that there is only one instance of an object.
 
 
 
-### Database
+## Database
+
+### Table Structure
+The idea with the table structure was to keep it as simple as possible, as dynamic as well. Therefore are the three tables implemented a must. The structure provides big flexibility for the programming part in java as well as for the SQL part managing the database data. Let’s do a quick introduction to each table:
+TABLE SM_USERS (
+    USRID VARCHAR(255) NOT NULL,
+    USRFNAME VARCHAR(255) NOT NULL,
+    USRLNAME VARCHAR(255) NOT NULL,
+    USRNKNAME VARCHAR(255) NOT NULL,
+    USREMAIL VARCHAR(255),
+    PRIMARY KEY (USRID)
+);
+The user table contains all the users needed for the mirror. Nevertheless, it is possible to insert new users at any time with the needed data. As we can see in the code snippet the only field which one is optional is the email, all the other ones have to be filled in order to be able to insert a new user to the database. 
+TABLE SM_WIDGET (
+    WIDID VARCHAR(255) NOT NULL AUTO_INCREMENT,
+    WIDNAME VARCHAR(255) NOT NULL,
+    PRIMARY KEY (WIDID)
+);
+For the widget table, the data have been inserted directly in the H2 console and there is no possibility to manage this table in the GUI at any time now. The reason behind this is, that we actually have a limited widget number in the code and want to avoid users inserted widgets in the database and creating errors because the widget is not actually available in the java code. An important feature to mention is, that the combination “WIDID” and “WIDNAME” has to be unique in order to avoid duplicate insertions. 
+~~~sql
+TABLE SM_PROFILE (
+    PRFID int NOT NULL AUTO_INCREMENT,
+    PRFUSRID VARCHAR(255) NOT NULL,
+    PRFWIDID VARCHAR(255) NOT NULL,
+    PRIMARY KEY (PRFID),
+    FOREIGN KEY (PRFUSRID) REFERENCES SM_USERS(USRID),
+    FOREIGN KEY (PRFWIDID) REFERENCES SM_WIDGET(WIDID)
+);
+~~~
+The link table in our structure is the profile table. With this table, we are able to link the table SM_USERS and SM_WIDGET. There is a 1…n relation between users and widgets, which means that a user could have multiple widgets. For these propose the table profile has been implemented. Here we stored which users contain which widgets. Moreover, there is the possibility to change every profile in the GUI, so a user is able to choose at any time, which widgets should be visible for him. 
+
+###Relation Model-Controller
+For our project, we decided to implement the MVC concept, in order to be able to separate the part of the mirror efficiently. The concept makes it easier, that multiple persons work on the same project, even the same function, but on a different level. 
+On the model side, the connection to the database is established. On the controller side, we use the connection to execute certain statements.  For each query, which should be executed in the database, there will be a statement on the controller side. In the controller classes, the statements are stored in constant variables and as prepared statements executed in order to prevent SQL injection.  
+
+###Database Connection
+As mentioned bevor, for this project the H2 emended database is being used. The database connection is implemented as a Singleton pattern. So we make sure that there is no possibility to start a second/parallel connection.
+For the database connection are the URL, user, and password required. This data is hardcoded in the Model class DBConnection. 
+
+###SQL queries example
+The queries are implemented as constant in java in order to prevent SQL injection.
+The ? are the place holders for the input parameters.
+~~~java
+private static final String INSERTPROFILE = "INSERT INTO SM_PROFILE (PRFUSRID, PRFWIDID) SELECT (SELECT USRID FROM SM_USERS WHERE  USRID = ?) as PRFUSRID, (SELECT WIDID FROM SM_WIDGET WHERE WIDNAME  =?) as PRFWIDID”;
+~~~
+With this query a new profile can be inserted. The place holders are in this case the user ID, which describe the specific user, and the widget name to be assigned. 
+~~~java
+private static final String SELECTALL = "SELECT WIDNAME FROM SM_WIDGET WHERE WIDID IN ( SELECT PRFWIDID   FROM SM_PROFILE   WHERE  PRFUSRID =?)”;
+~~~
+Here we select all the widgets names for a specific user in the database.
+~~~java
+private static final String DELETEPROFILE = "DELETE FROM SM_PROFILE WHERE PRFUSRID = ?";
+~~~
+When a user wants to make some changes for his profile, the existing profile has to be deleted first due to the given table structure. 
 
 ### Face Recognition
