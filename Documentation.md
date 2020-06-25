@@ -274,7 +274,7 @@ The method `getCaptureWithFaceDetection()` captures an image from the camera and
 ~~~
 The rectangles are inserted into the image matrix and the matrix is converted into an `Image` that can be displayed by the `ImageView`. 
 
-In the `MainController` an `AnimationTimer` handles the updates of the `ImageView`.
+In the `MainController`, an `AnimationTimer` handles the updates of the `ImageView`.
 When the mirror was active (person was detected before) and now there hasn't been a person detected in the last five seconds, all widgets are removed and only the camera image is shown:
 ~~~java
 else if (!ImageDetection.detected && mirrorActive) {
