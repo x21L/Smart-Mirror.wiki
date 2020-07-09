@@ -1,6 +1,6 @@
 # Welcome to the Smart Mirror wiki!
 
-This Documentation is splits up into three different sections:
+This Documentation splits up into three different sections:
 
 1. Manual, the user's handbook.
 2. Smart Mirror Journey, how we made it.
